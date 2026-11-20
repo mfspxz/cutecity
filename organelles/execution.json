@@ -1,0 +1,73 @@
+{
+  "device": {
+    "policy": "none"
+  },
+  "filesystem": {
+    "allowlist": [
+      "~/workspace/cutecity",
+      "/tmp"
+    ],
+    "note": "organelles/ is read by the host; the repo tree is the working set",
+    "readonly": [
+      "~/workspace/organelles"
+    ]
+  },
+  "generated": "organelle-migration wave 5",
+  "kill_semantics": {
+    "final_receipt": true,
+    "kill": "SIGTERM to child entrypoints, then exit; kill always emits a final receipt",
+    "ordering": [
+      "suspend",
+      "checkpoint",
+      "kill"
+    ],
+    "suspend": "adapter finishes in-flight op then responds; state is ephemeral unless the entrypoint checkpoints itself"
+  },
+  "network": {
+    "note": "uptime checks hit live endpoints",
+    "policy": "egress-allowlist"
+  },
+  "platform": "linux-x86_64",
+  "process": {
+    "note": "adapter spawns repo entrypoints as subprocesses; no other process spawning",
+    "policy": "subprocess-only"
+  },
+  "repo": "cutecity",
+  "repo_head": "aa422df86d9971a5568e213799ccecd227984ed8",
+  "resource_envelope": {
+    "cpu_cores": 2,
+    "io_mb": 512,
+    "mem_mb": 2048,
+    "note": "host enforces suspend-first on breach",
+    "wall_time_secs": 600
+  },
+  "sandbox": "none",
+  "secrets": {
+    "note": "capability names only in manifests; secret values never in env, logs, receipts, or manifests",
+    "policy": "vault-ref-only"
+  },
+  "tier": "B",
+  "units": {
+    "cutecity-a11y-audit": {
+      "codon": "ay",
+      "wall_time_secs": 300
+    },
+    "cutecity-launch-check": {
+      "codon": "lc",
+      "wall_time_secs": 300
+    },
+    "cutecity-tipjar-check": {
+      "codon": "tj",
+      "note": "Solana RPC egress",
+      "wall_time_secs": 300
+    },
+    "cutecity-uptime-check": {
+      "codon": "up",
+      "wall_time_secs": 120
+    },
+    "cutecity-voice-pass": {
+      "codon": "vp",
+      "wall_time_secs": 300
+    }
+  }
+}
